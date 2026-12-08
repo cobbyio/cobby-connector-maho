@@ -1,0 +1,6 @@
+{
+    "name": "cobbyio/cobby-example-compatibility-groupcat",
+    "description": "Example: let cobby see all products while Amasty Customer Group Catalog filters product collections.",
+    "type": "magento-module",
+    "license": "OSL-3.0"
+}

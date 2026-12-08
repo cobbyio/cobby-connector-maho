@@ -1,6 +1,6 @@
 <?php
 /*
- * @copyright Copyright (c) 2021 mash2 GmbH & Co. KG. All rights reserved.
+ * @copyright Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
  * @license http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0).
  */
 
@@ -43,7 +43,9 @@ class Cobby_Connector_Model_Core_Config_Api extends Mage_Api_Model_Resource_Abst
     {
         $result = array();
         $stores = Mage::app()->getStores(true);
-        $adminUrl = Mage::getModel('adminhtml/url')->turnOffSecretKey()->getUrl('adminhtml');
+        // Maho hat turnOffSecretKey() entfernt; '_nosecret' laesst den
+        // Secret-Key in der Admin-URL weg (gibt es auch schon in Magento 1).
+        $adminUrl = Mage::getModel('adminhtml/url')->getUrl('adminhtml', array('_nosecret' => true));
 
         $isEE = Mage::helper('core')->isModuleEnabled('Enterprise_ImportExport');
         $magentoVersion = Mage::getVersion();

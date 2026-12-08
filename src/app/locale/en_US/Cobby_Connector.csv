@@ -51,3 +51,7 @@
 "Cobby must be activated to work as expected","Cobby must be activated to work as expected"
 "Your module version is not synchronized, save config for synchronization","Your module version is not synchronized, save config for synchronization"
 "Your module version is synchronized","Your module version is synchronized"
+"cobby Service URL","cobby Service URL"
+"URL of the cobby service this shop notifies on changes. Set automatically when the shop is connected.","URL of the cobby service this shop notifies on changes. Set automatically when the shop is connected."
+"Not set — connect this shop in cobby","Not set — connect this shop in cobby"
+"cobby Version","cobby Version"

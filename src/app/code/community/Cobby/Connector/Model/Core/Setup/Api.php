@@ -1,6 +1,6 @@
 <?php
 /*
- * @copyright Copyright (c) 2021 mash2 GmbH & Co. KG. All rights reserved.
+ * @copyright Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
  * @license http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0).
  */
 
@@ -26,7 +26,7 @@ class Cobby_Connector_Model_Core_Setup_Api extends Mage_Api_Model_Resource_Abstr
     public function export()
     {
         $result = array();
-        $licenseKey = $this->helper->getLicenseKey();
+        $baseUrl = $this->helper->getCobbyUrl();
         $cobbyVersion = $this->helper->getCobbyVersion();
         $magentoVersion = Mage::getVersion();
         $cobbyActive = $this->helper->getCobbyActive();
@@ -39,7 +39,7 @@ class Cobby_Connector_Model_Core_Setup_Api extends Mage_Api_Model_Resource_Abstr
         }
 
         $result[] = array(
-            'license_key' => $licenseKey,
+            'base_url' => $baseUrl,
             'cobby_version' => $cobbyVersion,
             'magento_version' => $magentoVersion,
             'cobby_active' => $cobbyActive,
@@ -49,14 +49,14 @@ class Cobby_Connector_Model_Core_Setup_Api extends Mage_Api_Model_Resource_Abstr
     }
 
     /**
-     * set License key
+     * set cobby service URL (webhook base URL)
      * @param $licenseKey
      * @param $clearConfigCache
      * @return array
      */
-    public function import($licenseKey, $clearConfigCache)
+    public function import($url, $clearConfigCache)
     {
-        $this->helper->setLicenseKey($licenseKey);
+        $this->helper->setCobbyUrl($url);
 
         if($clearConfigCache){
             Mage::app()->getCacheInstance()->cleanType('config');

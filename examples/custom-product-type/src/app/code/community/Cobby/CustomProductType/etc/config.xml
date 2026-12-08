@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <Cobby_CustomProductType>
+            <version>1.0.0</version>
+        </Cobby_CustomProductType>
+    </modules>
+    <global>
+        <models>
+            <cobby_custom_product_type>
+                <class>Cobby_CustomProductType_Model</class>
+            </cobby_custom_product_type>
+        </models>
+        <events>
+            <cobby_import_product_import_before>
+                <observers>
+                    <cobby_custom_product_type>
+                        <class>cobby_custom_product_type/observer</class>
+                        <method>importBefore</method>
+                    </cobby_custom_product_type>
+                </observers>
+            </cobby_import_product_import_before>
+            <cobby_catalog_product_export_after>
+                <observers>
+                    <cobby_custom_product_type>
+                        <class>cobby_custom_product_type/observer</class>
+                        <method>exportAfter</method>
+                    </cobby_custom_product_type>
+                </observers>
+            </cobby_catalog_product_export_after>
+        </events>
+    </global>
+</config>

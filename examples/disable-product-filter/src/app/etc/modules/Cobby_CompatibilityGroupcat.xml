@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <Cobby_CompatibilityGroupcat>
+            <active>true</active>
+            <codePool>community</codePool>
+            <depends>
+                <Amasty_Groupcat/>
+                <Cobby_Connector/>
+            </depends>
+        </Cobby_CompatibilityGroupcat>
+    </modules>
+</config>

@@ -65,3 +65,7 @@
 "Your module version is not synchronized, save config for synchronization","Ihre Modulversion ist nicht synchronisiert, Systemkonfiguration speichern"
 "Your module version is synchronized","Ihre Modulversion ist synchronisiert"
 "The URL can't be checked, save config","Die URL kann nicht geprüft werden, speichern Sie die Konfiguration"
+"cobby Service URL","cobby Service-URL"
+"URL of the cobby service this shop notifies on changes. Set automatically when the shop is connected.","URL des cobby-Service, den dieser Shop bei Änderungen benachrichtigt. Wird beim Verbinden des Shops automatisch gesetzt."
+"Not set — connect this shop in cobby","Nicht gesetzt – Shop in cobby verbinden"
+"cobby Version","cobby Version"

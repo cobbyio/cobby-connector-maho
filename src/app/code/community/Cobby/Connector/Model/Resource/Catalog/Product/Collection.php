@@ -1,6 +1,6 @@
 <?php
 /*
- * @copyright Copyright (c) 2021 mash2 GmbH & Co. KG. All rights reserved.
+ * @copyright Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
  * @license http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0).
  */
 
@@ -11,53 +11,9 @@ class Cobby_Connector_Model_Resource_Catalog_Product_Collection extends Mage_Cat
         return false;
     }
 
-    /**
-     * Retrieve attributes load select
-     *
-     * @param string $table
-     * @param array|int $attributeIds
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
-     */
-    protected function _getLoadAttributesSelect($table, $attributeIds = array())
-    {
-        if (empty($attributeIds)) {
-            $attributeIds = $this->_selectAttributes;
-        }
-        $storeId = $this->getStoreId();
-
-        if ($storeId) {
-
-            $adapter        = $this->getConnection();
-            $entityIdField  = $this->getEntity()->getEntityIdField();
-
-            $select = $adapter->select()->distinct(true)
-                ->from(array('t' => $table), array($entityIdField, 'attribute_id'))
-                ->joinLeft(
-                    array('t_d' => $table),
-                    implode(' AND ', array(
-                        't.attribute_id = t_d.attribute_id',
-                        't.entity_id = t_d.entity_id',
-                        $adapter->quoteInto('t_d.store_id = ?', 0)
-                    )),
-                    array())
-                ->joinLeft(
-                    array('t_s' => $table),
-                    implode(' AND ', array(
-                        't.attribute_id = t_s.attribute_id',
-                        't.entity_id = t_s.entity_id',
-                        $adapter->quoteInto('t_s.store_id = ?', $storeId)
-                    )),
-                    array())
-                ->where('t.entity_type_id = ?', $this->getEntity()->getTypeId())
-                ->where("t.{$entityIdField} IN (?)", array_keys($this->_itemsById))
-                ->where('t.attribute_id IN (?)', $attributeIds)
-                ->where('t.store_id  IN (?)', array(0, $storeId));
-
-        } else {
-            $select = parent::_getLoadAttributesSelect($table)
-                ->where('store_id = ?', $this->getDefaultStoreId());
-        }
-
-        return $select;
-    }
+    // Kein eigenes _getLoadAttributesSelect() mehr: Die fruehere Kopie der
+    // Magento-1-Implementierung passt nicht zu Mahos EAV-Collection (andere
+    // Join-Struktur) und fuehrte beim Produkt-Export zu "Data integrity: No
+    // header row found for attribute". Maho laedt Store- und Default-Werte
+    // selbst korrekt (t_d/t_s, Store-Wert vor Default).
 }

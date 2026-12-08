@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  ~ @copyright Copyright (c) 2021 mash2 GmbH & Co. KG. All rights reserved.
+  ~ @copyright Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
   ~ @license http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0).
   -->
 
@@ -31,12 +31,23 @@
                             <show_in_default>1</show_in_default>
                         </active>
 
-                        <license_key module="cobby_connector" translate="label tooltip">
-                            <label>License key</label>
+                        <base_url module="cobby_connector" translate="label comment">
+                            <label>cobby Service URL</label>
+                            <comment>URL of the cobby service this shop notifies on changes. Set automatically when the shop is connected.</comment>
                             <frontend_type>label</frontend_type>
+                            <frontend_model>cobby_connector/adminhtml_system_config_serviceurl</frontend_model>
+                            <config_path>cobby/settings/base_url</config_path>
                             <sort_order>10</sort_order>
                             <show_in_default>1</show_in_default>
-                        </license_key>
+                        </base_url>
+
+                        <cobby_version module="cobby_connector" translate="label">
+                            <label>cobby Version</label>
+                            <frontend_type>label</frontend_type>
+                            <config_path>cobby/settings/cobby_version</config_path>
+                            <sort_order>20</sort_order>
+                            <show_in_default>1</show_in_default>
+                        </cobby_version>
 
                     </fields>
                 </settings>
@@ -133,20 +144,6 @@
                     </fields>
                 </magento>
 
-                <version>
-                    <sort_order>700</sort_order>
-                    <show_in_default>1</show_in_default>
-                    <expanded>1</expanded>
-                    <fields>
-                        <cobby_version module="cobby_connector">
-                            <label>cobby Version</label>
-                            <frontend_type>label</frontend_type>
-                            <sort_order>35</sort_order>
-                            <show_in_default>1</show_in_default>
-                            <config_path>cobby/settings/cobby_version</config_path>
-                        </cobby_version>
-                    </fields>
-                </version>
             </groups>
         </cobby>
     </sections>

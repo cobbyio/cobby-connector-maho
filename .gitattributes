@@ -1,0 +1,3 @@
+# Developer docs and example modules are not part of the installed package
+/docs export-ignore
+/examples export-ignore

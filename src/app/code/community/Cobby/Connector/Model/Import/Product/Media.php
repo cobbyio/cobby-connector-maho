@@ -1,6 +1,6 @@
 <?php
 /*
- * @copyright Copyright (c) 2021 mash2 GmbH & Co. KG. All rights reserved.
+ * @copyright Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
  * @license http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0).
  */
 
@@ -318,7 +318,7 @@ class Cobby_Connector_Model_Import_Product_Media extends Cobby_Connector_Model_I
                     if (!in_array($galleryData['image'], $errors)) {
                         $mediaGallery[$productId]['gallery'][$storeId][] = array(
                             'image' => $galleryData['image'],
-                            'disabled' => $galleryData['disabled'],
+                            'disabled' => (int)$galleryData['disabled'],
                             'position' => $galleryData['position'],
                             'label' => $galleryData['label'],
                             'use_default' => in_array($storeId, $useDefaultStores)
@@ -453,7 +453,11 @@ class Cobby_Connector_Model_Import_Product_Media extends Cobby_Connector_Model_I
                 }
                 curl_exec($ch);
                 $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                curl_close($ch);
+                // curl_close() is a no-op since PHP 8.0 and deprecated in 8.5; the deprecation
+                // becomes an exception, which skipped the http code check (cobby-connector-magento2#13)
+                if (PHP_VERSION_ID < 80000) {
+                    curl_close($ch);
+                }
                 fclose($fileHandle);
 
                 if ($http_code !== 200) {
@@ -583,7 +587,7 @@ class Cobby_Connector_Model_Import_Product_Media extends Cobby_Connector_Model_I
                             'store_id' => $storeId,
                             'label' => $galleryData['label'],
                             'position' => $galleryData['position'],
-                            'disabled' => $galleryData['disabled']
+                            'disabled' => (int)$galleryData['disabled']
                         );
                         $this->connection->insertOnDuplicate($mediaValueTableName, $insertValueArr, array('value_id'));
                     }
@@ -611,7 +615,7 @@ class Cobby_Connector_Model_Import_Product_Media extends Cobby_Connector_Model_I
     public function deleteDuplicateImages($data)
     {
         $result = array();
-        $this->_loadExistingProductIds($data);
+        $existingProductIds = $this->loadExistingProductIds($data);
 
         $deleteImageIds = array();
         $mediaValueTableName = $this->_resource->getTable('catalog/product_attribute_media_gallery_value');
@@ -619,7 +623,7 @@ class Cobby_Connector_Model_Import_Product_Media extends Cobby_Connector_Model_I
         $mediaBaseDir = Mage::getBaseDir('media');
 
         // Products
-        foreach ($this->_existingProductIds as $productId) {
+        foreach ($existingProductIds as $productId) {
             $productImages = $this->connection->fetchPairs($this->connection->select()
                 ->from($mediaGalleryTableName, array('value', 'value_id'))
                 ->where('entity_id IN (?)', $productId));

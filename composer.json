@@ -2,7 +2,7 @@
 	"name" : "cobbyio/cobby-connector-maho",
 	"description" : "This extension for Maho provides a direct integration of the cobby management methods to your Maho shop.",
 	"license": "OSL-3.0",
-	"version" : "2.4.2",
+	"version" : "3.0.10",
 	"type" : "magento-module",
 	"require": {
 		"laminas/laminas-json-server": "^3.10"

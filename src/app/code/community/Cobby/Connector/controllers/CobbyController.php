@@ -1,6 +1,6 @@
 <?php
 /*
- * Copyright 2013 mash2 GbR https://www.cobby.io
+ * Copyright (c) cobby GmbH & Co. KG (https://www.cobby.io). All rights reserved.
  *
  * ATTRIBUTION NOTICE
  * Parts of this work are adapted from Branko Ajzele

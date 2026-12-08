@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <Cobby_CompatibilityGroupcat>
+            <version>1.0.0</version>
+        </Cobby_CompatibilityGroupcat>
+    </modules>
+    <global>
+        <models>
+            <cobby_compatibility_groupcat>
+                <class>Cobby_CompatibilityGroupcat_Model</class>
+            </cobby_compatibility_groupcat>
+        </models>
+        <events>
+            <!-- cobby reads the list of all product IDs -->
+            <cobby_catalog_product_export_ids_before>
+                <observers>
+                    <cobby_compatibility_groupcat>
+                        <type>singleton</type>
+                        <class>cobby_compatibility_groupcat/observer</class>
+                        <method>disableGroupcatFilter</method>
+                    </cobby_compatibility_groupcat>
+                </observers>
+            </cobby_catalog_product_export_ids_before>
+            <!-- cobby exports a batch of products -->
+            <cobby_catalog_product_export_before>
+                <observers>
+                    <cobby_compatibility_groupcat>
+                        <type>singleton</type>
+                        <class>cobby_compatibility_groupcat/observer</class>
+                        <method>disableGroupcatFilter</method>
+                    </cobby_compatibility_groupcat>
+                </observers>
+            </cobby_catalog_product_export_before>
+        </events>
+    </global>
+</config>

@@ -35,6 +35,16 @@ If you don't have a cobby account:
 1. Sign up for a free trial at [www.cobby.io](http://www.cobby.io)
 2. After you have signed up to cobby, follow the steps of the configuration wizard
 
+# Developer documentation
+
+For developers who extend or integrate the connector:
+
+- [docs/README.md](docs/README.md) – how to call the API, authentication
+- [docs/openapi.json](docs/openapi.json) – API reference (OpenAPI 3.1, importable into Postman / Insomnia / Bruno)
+- [docs/events.md](docs/events.md) – events with payload and observer examples
+- [docs/recipes.md](docs/recipes.md) and [examples/](examples) – typical extensions
+- [docs/testing.md](docs/testing.md) – run the tested examples against your own test shop
+
 # Support
 
 If you have any issues with this extension, open an issue on [GitHub](https://github.com/cobbyio/cobby-connector-maho/issues).

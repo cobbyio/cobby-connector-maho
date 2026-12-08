@@ -1,0 +1,6 @@
+{
+    "name": "cobbyio/cobby-example-custom-product-type",
+    "description": "Example: control product types during cobby import and export.",
+    "type": "magento-module",
+    "license": "OSL-3.0"
+}
