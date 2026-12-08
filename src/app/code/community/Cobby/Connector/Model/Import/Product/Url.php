@@ -173,22 +173,12 @@ class Cobby_Connector_Model_Import_Product_Url extends Cobby_Connector_Model_Imp
         );
 
         $prefixRegexp = preg_quote($prefixValue);
-        $orCondition = $this->connection->select()
-            ->orWhere(
-                $this->connection->prepareSqlCondition(
-                    'value',
-                    array(
-                        'regexp' => '^' . $prefixRegexp . '$',
-                    )
-                )
-            )->orWhere(
-                $this->connection->prepareSqlCondition(
-                    'value',
-                    array(
-                        'regexp' => '^' . $prefixRegexp . '-[0-9]*$',
-                    )
-                )
-            )->getPart(Zend_Db_Select::WHERE);
+        // Built directly instead of via Zend_Db_Select::getPart(WHERE): Maho
+        // removed ZF1, and Maho\Db\Select stores WHERE parts as arrays.
+        $orCondition = '(' . implode(' OR ', array(
+            $this->connection->prepareSqlCondition('value', array('regexp' => '^' . $prefixRegexp . '$')),
+            $this->connection->prepareSqlCondition('value', array('regexp' => '^' . $prefixRegexp . '-[0-9]*$')),
+        )) . ')';
         $select = $this->connection->select();
         $select->from(
             $this->urlKeyAttribute->getBackendTable(),
@@ -196,7 +186,7 @@ class Cobby_Connector_Model_Import_Product_Url extends Cobby_Connector_Model_Imp
         )
             ->where('value LIKE :url_key')
             ->where('entity_id <> :entity_id')
-            ->where(implode('', $orCondition));
+            ->where($orCondition);
         $bind = array(
             'url_key' => $prefixValue . '%',
             'entity_id' => (int) $productId,

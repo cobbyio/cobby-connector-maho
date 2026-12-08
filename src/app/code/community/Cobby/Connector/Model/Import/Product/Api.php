@@ -10,7 +10,7 @@ class Cobby_Connector_Model_Import_Product_Api extends Mage_Api_Model_Resource_A
     /**
      * DB connection.
      *
-     * @var Varien_Adapter_Interface
+     * @var Varien_Db_Adapter_Interface
      */
     protected $_connection;
 
